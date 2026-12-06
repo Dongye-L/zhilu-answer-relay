@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="知路·答案接力交互 Demo：AI 跨越地域的边界，让散落的真人经验找到此刻需要它的人。">
+  <title>知路 · 答案接力 Demo</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#top" aria-label="返回顶部"><span class="logo-mark">知</span><span>知路 · 答案接力</span></a>
+    <nav><a href="#experience">体验</a><a href="#how">原理</a><span class="demo-badge">离线演示数据</span></nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">AI × 出海 · 真人经验网络</p>
+        <h1>AI 跨越地域的边界，<br><em>让散落的真人经验，<br>找到此刻需要它的人。</em></h1>
+        <p class="hero-desc">AI 在后台理解、检索和排序；前台始终呈现真人原文、回答年份与原问题。旧答案先接住新问题，没答完的部分再邀请亲历者接棒。</p>
+        <a class="primary" href="#experience">开始体验 <span>↓</span></a>
+      </div>
+      <div class="hero-map" aria-hidden="true">
+        <div class="route"></div>
+        <div class="route-dot d1"></div><div class="route-dot d2"></div><div class="route-dot d3"></div>
+        <div class="question-bubble q1">跨专业申请，<br>我真的有机会吗？</div>
+        <div class="question-bubble q2">毕业以后，<br>怎样才能留港？</div>
+        <div class="question-bubble q3">小巴不报站，<br>我要怎么下车？</div>
+        <div class="traveler"><span></span><small>过来人</small></div>
+      </div>
+    </section>
+
+    <section class="experience" id="experience">
+      <div class="section-heading">
+        <div><p class="eyebrow">TRY THE RELAY</p><h2>提出一个暂时没人回答的问题</h2></div>
+        <p>选择示例或输入自己的出海问题。Demo 会模拟跨问题寻找真人回答的过程。</p>
+      </div>
+
+      <div class="composer">
+        <label for="question">你的问题</label>
+        <textarea id="question" maxlength="180">双非本科，工作两年后想跨专业申请香港数据科学硕士，还有机会吗？</textarea>
+        <div class="composer-footer">
+          <div class="examples" role="group" aria-label="示例问题">
+            <button class="chip active" data-case="study">跨专业申港硕</button>
+            <button class="chip" data-case="minibus">第一次坐小巴</button>
+            <button class="chip" data-case="trade">文创产品出海</button>
+          </div>
+          <button id="search" class="search-btn">寻找真人答案 <span>→</span></button>
+        </div>
+      </div>
+
+      <div id="progress" class="progress hidden" aria-live="polite">
+        <div class="progress-head"><strong id="progress-title">正在理解问题…</strong><span id="progress-count">1 / 3</span></div>
+        <div class="progress-track"><i id="progress-bar"></i></div>
+        <p id="progress-text">识别地点、时间、个人背景和真正需求</p>
+      </div>
+
+      <div id="results" class="results">
+        <section class="intent-panel">
+          <div class="panel-label">AI 在后台做了什么</div>
+          <h3>这个问题真正想知道</h3>
+          <div id="intents" class="intent-list"></div>
+          <div class="backend-note"><span>后台排序</span> 综合内容覆盖、经历相似、可信度与时效性。模型分数不展示给用户。</div>
+        </section>
+
+        <section class="answer-area">
+          <div class="answers-head">
+            <div><div class="panel-label">推荐答案</div><h3><span id="answer-count">3</span> 段可迁移的真人原文</h3></div>
+            <span class="source-rule">原文 · 出处 · 可追溯</span>
+          </div>
+          <div id="answer-list" class="answer-list"></div>
+          <div class="relay-card">
+            <div class="relay-icon">↗</div>
+            <div><span>仍未解决</span><h4 id="gap-title">2027 年具体录取与就业变化</h4><p id="gap-text">现有回答无法确认最新变化，建议邀请近期毕业、背景相似的答主接下一棒。</p></div>
+            <button id="invite">模拟邀请答主</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <div class="section-heading light"><div><p class="eyebrow">HOW IT WORKS</p><h2>后台让 AI 排序，前台让真人说话</h2></div><p>这不是生成式回答。AI 可以决定推荐哪篇回答，但不能替那篇回答重新发言。</p></div>
+      <div class="steps">
+        <article><span>01 / 新问题</span><h3>拆解真实需求</h3><p>理解地点、时间、背景和问题中没有明说的顾虑。</p></article><b>›</b>
+        <article><span>02 / 历史回答</span><h3>跨问题检索</h3><p>寻找能够迁移到当前情境的真人原文，并在后台排序。</p></article><b>›</b>
+        <article class="highlight"><span>03 / 推荐答案</span><h3>保留完整出处</h3><p>展示答主、年份、原问题和链接，让用户返回完整语境。</p></article><b>›</b>
+        <article><span>04 / 答案接力</span><h3>邀请真人补充</h3><p>只把未覆盖或已经变化的部分推送给近期亲历者。</p></article>
+      </div>
+    </section>
+
+    <section class="history-section">
+      <div class="history-copy"><p class="eyebrow">TIME DEPTH</p><h2>老回答，不一定是过期回答</h2><p>年份没有被抹掉。答主更新、评论纠正和后来者的验证，让一段经验留下时间刻度，也让我们看见一个地方怎样变化。</p></div>
+      <div class="timeline">
+        <article><span>2020</span><p>答主写下第一次坐红色小巴的经历，包括怎样开口、怎样叫停。</p></article>
+        <article><span>2023</span><p>后来者补充新的付款方式，并确认原回答中的沟通方法仍适用。</p></article>
+        <article class="current"><span>2026</span><p>“亲测仍然有效。听不清时，直接给司机看地图也可以。”</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><strong>知路 · 答案接力</strong><span>交互概念 Demo · 所有答主与引文均为界面演示数据，不对应真实用户。</span></footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

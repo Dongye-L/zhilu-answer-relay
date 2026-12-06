@@ -1,0 +1,21 @@
+html,body{overflow-x:hidden}
+@media(max-width:560px){
+  .topbar{padding:0 18px}
+  .logo{font-size:15px}
+  .demo-badge{font-size:10px;padding:6px 9px}
+  .hero{display:block;padding:54px 22px 70px}
+  .hero-copy{min-width:0}
+  .hero h1{font-size:clamp(37px,11vw,48px);line-height:1.14;letter-spacing:-2px;overflow-wrap:anywhere}
+  .hero-desc{font-size:16px;line-height:1.75}
+  .hero-map{width:100%;min-height:510px;margin-top:55px;transform:none}
+  .route{left:56%}
+  .route-dot{left:calc(56% - 11px)}
+  .traveler{left:calc(56% - 46px)}
+  .q1,.q3{left:0}
+  .q2{right:0}
+  .question-bubble{width:150px;padding:13px;font-size:13px}
+  .composer{padding:19px}
+  .composer textarea{font-size:20px}
+  .answer-card blockquote{font-size:16px}
+  .intent-panel,.answer-area{padding:19px}
+}
