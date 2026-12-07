@@ -1,0 +1,9 @@
+.demo-badge.live {
+  border-color: #79b82e;
+  color: #caff73;
+  background: rgba(183, 255, 54, 0.08);
+}
+
+.answer-card::before {
+  content: attr(data-label);
+}

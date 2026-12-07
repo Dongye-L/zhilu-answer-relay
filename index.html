@@ -7,11 +7,12 @@
   <title>知路 · 答案接力 Demo</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="real-data.css">
 </head>
 <body>
   <header class="topbar">
     <a class="logo" href="#top" aria-label="返回顶部"><span class="logo-mark">知</span><span>知路 · 答案接力</span></a>
-    <nav><a href="#experience">体验</a><a href="#how">原理</a><span class="demo-badge">离线演示数据</span></nav>
+    <nav><a href="#experience">体验</a><a href="#how">原理</a><span id="data-badge" class="demo-badge">正在检查数据来源</span></nav>
   </header>
 
   <main id="top">
@@ -35,7 +36,7 @@
     <section class="experience" id="experience">
       <div class="section-heading">
         <div><p class="eyebrow">TRY THE RELAY</p><h2>提出一个暂时没人回答的问题</h2></div>
-        <p>选择示例或输入自己的出海问题。Demo 会模拟跨问题寻找真人回答的过程。</p>
+        <p>选择三个固定场景之一，查看跨问题找到的知乎真实搜索结果。网页访问不会消耗 API 次数。</p>
       </div>
 
       <div class="composer">
@@ -47,7 +48,7 @@
             <button class="chip" data-case="minibus">第一次坐小巴</button>
             <button class="chip" data-case="trade">文创产品出海</button>
           </div>
-          <button id="search" class="search-btn">寻找真人答案 <span>→</span></button>
+          <button id="search" class="search-btn">查看真实搜索结果 <span>→</span></button>
         </div>
       </div>
 
@@ -67,7 +68,7 @@
 
         <section class="answer-area">
           <div class="answers-head">
-            <div><div class="panel-label">推荐答案</div><h3><span id="answer-count">3</span> 段可迁移的真人原文</h3></div>
+            <div><div class="panel-label">推荐内容</div><h3><span id="answer-count">3</span> 段<span id="answer-kind">可迁移的界面示意</span></h3></div>
             <span class="source-rule">原文 · 出处 · 可追溯</span>
           </div>
           <div id="answer-list" class="answer-list"></div>
@@ -100,7 +101,7 @@
     </section>
   </main>
 
-  <footer><strong>知路 · 答案接力</strong><span>交互概念 Demo · 所有答主与引文均为界面演示数据，不对应真实用户。</span></footer>
+  <footer><strong>知路 · 答案接力</strong><span id="data-note">正在检查真实数据快照；不可用时将明确回退到界面示意数据。</span></footer>
   <div id="toast" class="toast" role="status"></div>
   <script src="app.js"></script>
 </body>
