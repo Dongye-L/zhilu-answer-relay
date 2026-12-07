@@ -7,3 +7,30 @@
 .answer-card::before {
   content: attr(data-label);
 }
+
+.judge-note {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: -8px 0 20px;
+  padding: 14px 18px;
+  border: 1px solid #b9d988;
+  border-radius: 14px;
+  color: #486326;
+  background: #f2f9e5;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.judge-note strong {
+  flex: 0 0 auto;
+  color: #284d13;
+}
+
+@media (max-width: 700px) {
+  .judge-note {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+}
